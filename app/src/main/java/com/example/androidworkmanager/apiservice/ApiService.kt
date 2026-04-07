@@ -16,6 +16,7 @@ class ApiService {
         if (shouldKill) {
             return Result.failure(Exception("Unable to create report"))
         }
+        println("Report created with id: ${report.id}")
 
         return Result.success(report.copy(remoteId = report.id.toString()))
     }
@@ -27,6 +28,7 @@ class ApiService {
 
             return Result.failure(Exception("Unable to create gallery"))
         }
+        println("Gallery created with id: ${gallery.id}")
         return Result.success(gallery.copy(remoteId = gallery.id.toString()))
     }
 }
